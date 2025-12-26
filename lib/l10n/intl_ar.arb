@@ -1,0 +1,19 @@
+{
+  "Skiplogin": "تخطي تسجيل الدخول",
+  "loginorsignup": "تسجيل الدخول أو إنشاء حساب",
+  "Yourphonenumber": "رقم هاتفك",
+  "countryCode": "+966",
+  "Phonenumber": "رقم الهاتف",
+  "Continue": "متابعة",
+  "Continuewithyouraccount": "تابع باستخدام حسابك",
+  "Didntreceivedthecode": "لم يصلك الرمز؟ ",
+  "resenIT": "أعد الإرسال",
+  "UsetheOTPcodewesentto": "استخدم رمز التحقق الذي أرسلناه إلى\n",
+  "tologin": " لتسجيل الدخول",
+  "Verify": "تحقق",
+  "ResendCode": "إعادة إرسال الرمز",
+  "Next": "التالي",
+  "Skip": "تخطي",
+  "GetStarted": "ابدأ الآن",
+  "langType":"English"
+}
