@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:greenola/Features/onBoarding/presentation/widgets/customize_transparent_container.dart';
+import 'package:greenola/app/widgets/customize_transparent_container.dart';
 import 'package:greenola/app/core/Provider/app_serttings_provider.dart';
 import 'package:greenola/app/core/utils/helper/app_styles.dart';
 import 'package:greenola/generated/l10n.dart';
@@ -15,8 +15,8 @@ class ChangeLanguageOnBoardingRow extends StatelessWidget {
       children: [
         Image.asset('assets/on_boarding/on_boarding_logo.png'),
         CustomizeTransparentContainer(
-          onTap: () {
-            context.watch<AppSerttingsProvider>().toggleLocale();
+          onTap: () async {
+            await context.read<AppSettingsProvider>().toggleLocale();
           },
           child: _changeLanguageRow(langType: S.of(context).langType),
         ),

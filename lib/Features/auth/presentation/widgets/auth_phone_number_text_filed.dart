@@ -13,28 +13,36 @@ class AuthPhoneNumberTextField extends StatelessWidget {
     this.validateFunction,
     this.onTap,
     required this.focusNode,
+    required this.readOnly,
+    this.autofocus = false,
   });
+
   final TextEditingController? controller;
   final Function? validateFunction;
-  final void Function()? onTap;
+  final VoidCallback? onTap;
   final FocusNode focusNode;
+  final bool readOnly;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      readOnly: readOnly,
       focusNode: focusNode,
+      autofocus: autofocus,
+
       onTap: onTap,
       onChanged: (value) {
         validateFunction!();
       },
+
       onFieldSubmitted: (value) {
         if (context.canPop()) {
           context.pop();
         }
       },
-
       controller: controller,
-      inputFormatters: [SaudiLocalPhoneFormatter()],
+      inputFormatters: [LocalPhoneFormatter()],
       keyboardType: TextInputType.phone,
       decoration: InputDecoration(
         contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
@@ -44,22 +52,21 @@ class AuthPhoneNumberTextField extends StatelessWidget {
         ),
         filled: true,
         fillColor: AppStyles.scaffoldBG,
-        prefixIcon: PrefixFlagAndCountryRow(),
-        border: _bordeeDecoreation(),
-        enabledBorder: _bordeeDecoreation(),
-        focusedBorder: _bordeeDecoreation(),
+        prefixIcon: const PrefixFlagAndCountryRow(),
+        border: _borderDecoration(),
+        enabledBorder: _borderDecoration(),
+        focusedBorder: _borderDecoration(),
       ),
     );
   }
-}
 
-OutlineInputBorder _bordeeDecoreation() {
-  return OutlineInputBorder(
-    borderSide: BorderSide(
-      width: 1,
-      color: AppStyles.Used_Borders_dividers_Default,
-      strokeAlign: 1,
-    ),
-    borderRadius: BorderRadius.circular(12.r),
-  );
+  OutlineInputBorder _borderDecoration() {
+    return OutlineInputBorder(
+      borderSide: BorderSide(
+        width: 1,
+        color: AppStyles.Used_Borders_dividers_Default,
+      ),
+      borderRadius: BorderRadius.circular(12.r),
+    );
+  }
 }

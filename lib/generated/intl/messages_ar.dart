@@ -24,24 +24,32 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Continue": MessageLookupByLibrary.simpleMessage("متابعة"),
         "Continuewithyouraccount":
-            MessageLookupByLibrary.simpleMessage("تابع باستخدام حسابك"),
+            MessageLookupByLibrary.simpleMessage("المتابعة باستخدام حسابك"),
         "Didntreceivedthecode":
             MessageLookupByLibrary.simpleMessage("لم يصلك الرمز؟ "),
         "GetStarted": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
         "Next": MessageLookupByLibrary.simpleMessage("التالي"),
+        "Otpisinvalid":
+            MessageLookupByLibrary.simpleMessage("رمز التحقق غير صحيح"),
         "Phonenumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "ResendCode": MessageLookupByLibrary.simpleMessage("إعادة إرسال الرمز"),
+        "ResnedOTPSuccessfully": MessageLookupByLibrary.simpleMessage(
+            "تمت إعادة إرسال رمز التحقق بنجاح"),
+        "ServerError": MessageLookupByLibrary.simpleMessage(
+            "خطأ في الخادم من فضلك حاول ف وقت لاحق"),
         "Skip": MessageLookupByLibrary.simpleMessage("تخطي"),
         "Skiplogin": MessageLookupByLibrary.simpleMessage("تخطي تسجيل الدخول"),
         "UsetheOTPcodewesentto": MessageLookupByLibrary.simpleMessage(
             "استخدم رمز التحقق الذي أرسلناه إلى\n"),
-        "Verify": MessageLookupByLibrary.simpleMessage("تحقق"),
-        "Yourphonenumber": MessageLookupByLibrary.simpleMessage("رقم هاتفك"),
-        "countryCode": MessageLookupByLibrary.simpleMessage("+966"),
+        "Verify": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "Yourphonenumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+        "checkInternetConnection":
+            MessageLookupByLibrary.simpleMessage("تحقق من اتصال الإنترنت"),
+        "countryCode": MessageLookupByLibrary.simpleMessage("+٩٦٦"),
         "langType": MessageLookupByLibrary.simpleMessage("English"),
         "loginorsignup":
             MessageLookupByLibrary.simpleMessage("تسجيل الدخول أو إنشاء حساب"),
-        "resenIT": MessageLookupByLibrary.simpleMessage("أعد الإرسال"),
+        "resenIT": MessageLookupByLibrary.simpleMessage("إعادة الإرسال"),
         "tologin": MessageLookupByLibrary.simpleMessage(" لتسجيل الدخول")
       };
 }

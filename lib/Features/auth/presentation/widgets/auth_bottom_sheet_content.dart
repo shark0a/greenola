@@ -1,11 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:greenola/Features/auth/presentation/manager/auth_provider.dart';
 import 'package:greenola/Features/auth/presentation/widgets/auth_customize_form_filed.dart';
 
-class AuthBottomSheetContent extends StatelessWidget {
-  const AuthBottomSheetContent({super.key, required this.authProvider});
-  final AuthProvider authProvider;
+class AuthBottomSheetContent extends StatefulWidget {
+  const AuthBottomSheetContent({super.key});
+
+  @override
+  State<AuthBottomSheetContent> createState() => _AuthBottomSheetContentState();
+}
+
+class _AuthBottomSheetContentState extends State<AuthBottomSheetContent> {
+  bool _focused = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_focused) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        final provider = Provider.of<AuthProvider>(context, listen: false);
+        if (provider.isBottomSheetOpen) {
+          FocusScope.of(context).requestFocus(provider.phoneNumberFocusNode);
+        }
+      });
+      _focused = true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +56,7 @@ class AuthBottomSheetContent extends StatelessWidget {
                 ),
               ),
             ),
-
-            AuthCustomizeFormFiled(authProvider: authProvider),
+            AuthCustomizeFormFiled(),
           ],
         ),
       ),

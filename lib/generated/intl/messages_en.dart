@@ -22,6 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "Confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "Continue": MessageLookupByLibrary.simpleMessage("Continue"),
         "Continuewithyouraccount":
             MessageLookupByLibrary.simpleMessage("Continue with your account"),
@@ -29,8 +30,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Didn\'t received the code? "),
         "GetStarted": MessageLookupByLibrary.simpleMessage("Get Started"),
         "Next": MessageLookupByLibrary.simpleMessage("Next"),
+        "Otpisinvalid": MessageLookupByLibrary.simpleMessage("Otp is in-valid"),
         "Phonenumber": MessageLookupByLibrary.simpleMessage("Phone number"),
+        "PickDayOfbirth":
+            MessageLookupByLibrary.simpleMessage("Pick Your BirthDay"),
         "ResendCode": MessageLookupByLibrary.simpleMessage("Resend Code"),
+        "ResnedOTPSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Resned OTP Successfully"),
+        "ServerError": MessageLookupByLibrary.simpleMessage(
+            "Sorry, Server Error please try later"),
         "Skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "Skiplogin": MessageLookupByLibrary.simpleMessage("Skip login"),
         "UsetheOTPcodewesentto": MessageLookupByLibrary.simpleMessage(
@@ -38,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "Verify": MessageLookupByLibrary.simpleMessage("Verify"),
         "Yourphonenumber":
             MessageLookupByLibrary.simpleMessage("Your phone number"),
+        "checkInternetConnection":
+            MessageLookupByLibrary.simpleMessage("Check Internet Connection"),
         "countryCode": MessageLookupByLibrary.simpleMessage("+966"),
         "langType": MessageLookupByLibrary.simpleMessage("عربي"),
         "loginorsignup":

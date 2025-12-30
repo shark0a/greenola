@@ -13,14 +13,14 @@ class ResendOtpButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Selector<AuthProvider, int>(
-      selector: (context, provider) => provider.secondsRemaining,
-      builder: (context, seconds, child) => provider.canResend
+    return Selector2<AuthProvider, AuthProvider, (bool, int)>(
+      selector: (_, p1, p2) => (p1.canResend, p2.secondsRemaining),
+      builder: (context, data, child) => data.$1
           ? SizedBox(
               width: 139.w,
               child: CustomizeForgroundContainer(
                 onTap: () {
-                  provider.resendOTP();
+                  provider.resendOTP(context);
                 },
                 icon: Icons.refresh_rounded,
                 title: S.of(context).ResendCode,
@@ -39,7 +39,7 @@ class ResendOtpButton extends StatelessWidget {
                     style: AppStyles.medium12.copyWith(
                       color: AppStyles.primaryColor,
                     ),
-                    text: ' 00:$seconds',
+                    text: ' 00:${data.$2}',
                   ),
                 ],
               ),

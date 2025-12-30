@@ -18,8 +18,9 @@ class ShowPhoneNumberOtp extends StatelessWidget {
         ),
         SizedBox(height: 16.h),
         SizedBox(
-          width: 205.w,
+          width: 300.w,
           child: Text.rich(
+            textDirection: TextDirection.ltr,
             style: AppStyles.medium16.copyWith(
               color: AppStyles.Used_Text_Secondary,
             ),

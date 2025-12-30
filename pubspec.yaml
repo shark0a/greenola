@@ -1,5 +1,5 @@
 name: greenola
-description: "A new Flutter project."
+description: "A new Flutter App For Food"
 publish_to: 'none' 
 
 version: 1.0.0+1
@@ -16,6 +16,7 @@ dependencies:
         sdk: flutter
   cupertino_icons: ^1.0.8
   go_router: ^17.0.1
+  flutter_dotenv: ^6.0.0
   provider: ^6.1.5+1
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.3
@@ -25,6 +26,13 @@ dependencies:
   dio: ^5.9.0
   shared_preferences: ^2.5.4
   video_player: ^2.10.1
+  intl: ^0.20.2
+  flutter_secure_storage: ^10.0.0
+  bottom_picker: ^4.1.1
+  simple_ruler_picker: ^0.1.1
+  flutter_ruler_picker: ^1.0.6
+  ruler_scale_picker: ^0.1.0
+  horizontal_picker: ^1.2.0
   # google_fonts: ^6.3.3
 
 dev_dependencies:
@@ -33,16 +41,17 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
-  
   assets:
     - assets/
     - assets/auth_assets/
     - assets/on_boarding/
     - assets/splash/
+    - .env
   
   fonts:
-    - family: IBMPlexSansArabic
+    - family: IBM Plex Sans Arabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
         - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
@@ -54,3 +63,4 @@ flutter:
 
 flutter_intl:
   enabled: true
+

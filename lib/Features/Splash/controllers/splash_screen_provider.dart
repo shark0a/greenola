@@ -23,7 +23,8 @@ class SplashScreenProvider extends ChangeNotifier {
       ..play();
 
     _controller.addListener(() {
-      if (_controller.value.position >= _controller.value.duration) {
+      if (_controller.value.position.inSeconds >=
+          _controller.value.duration.inSeconds - 2) {
         if (context.mounted) {
           context.go(AppRoutes.kOnBoardingScreen);
         }

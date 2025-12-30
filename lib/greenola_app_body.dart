@@ -12,21 +12,17 @@ class GreenolaAppBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      routerConfig: AppPages.route,
-      title: 'Gereenola',
-      debugShowCheckedModeBanner: false,
       localizationsDelegates: [
         S.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      locale: context.watch<AppSerttingsProvider>().locale,
       supportedLocales: S.delegate.supportedLocales,
-      theme: ThemeData(
-        // textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(),
-        scaffoldBackgroundColor: AppStyles.scaffoldBG,
-      ),
+      locale: context.watch<AppSettingsProvider>().locale,
+      theme: ThemeData(scaffoldBackgroundColor: AppStyles.scaffoldBG),
+      debugShowCheckedModeBanner: false,
+      routerConfig: AppPages.route,
     );
   }
 }

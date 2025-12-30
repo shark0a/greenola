@@ -219,6 +219,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Check Internet Connection`
+  String get checkInternetConnection {
+    return Intl.message(
+      'Check Internet Connection',
+      name: 'checkInternetConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sorry, Server Error please try later`
+  String get ServerError {
+    return Intl.message(
+      'Sorry, Server Error please try later',
+      name: 'ServerError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Otp is in-valid`
+  String get Otpisinvalid {
+    return Intl.message(
+      'Otp is in-valid',
+      name: 'Otpisinvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resned OTP Successfully`
+  String get ResnedOTPSuccessfully {
+    return Intl.message(
+      'Resned OTP Successfully',
+      name: 'ResnedOTPSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm`
+  String get Confirm {
+    return Intl.message(
+      'Confirm',
+      name: 'Confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick Your BirthDay`
+  String get PickDayOfbirth {
+    return Intl.message(
+      'Pick Your BirthDay',
+      name: 'PickDayOfbirth',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

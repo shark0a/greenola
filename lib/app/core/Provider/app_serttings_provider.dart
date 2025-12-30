@@ -1,59 +1,46 @@
-import 'package:flutter/material.dart';
-import 'package:greenola/app/core/Services/service_locator.dart';
-import 'package:greenola/app/core/utils/cache/shared_pref.dart';
-import 'package:greenola/app/core/utils/helper/shared_pref_keys.dart';
+import 'package:flutter/widgets.dart';
+import 'package:greenola/app/core/Services/local_service/local_service.dart';
+import 'package:greenola/app/core/utils/helper/app_constant.dart';
 
-class AppSerttingsProvider extends ChangeNotifier {
-  AppSerttingsProvider() {
-    _initLocal();
+class AppSettingsProvider extends ChangeNotifier {
+  final LocaleService _localeService;
+
+  Locale _locale = const Locale(AppConstants.defaultLanguageCode);
+  bool _initialized = false;
+
+  AppSettingsProvider(this._localeService) {
+    _initLocale();
   }
 
-  // ===== Language =====
-  Locale _locale = const Locale('en', 'US');
   Locale get locale => _locale;
-  void _initLocal() {
-    _loadLocale();
-  }
+  bool get initialized => _initialized;
 
-  Future<void> _loadLocale() async {
-    final lang = getIt.get<SharedPref>().getString(SharedPrefKeys.lang);
+  Future<void> _initLocale() async {
+    final savedLang = _localeService.getSavedLanguage();
 
-    if (lang != null) {
-      _locale = Locale(lang);
-      notifyListeners();
+    if (savedLang != null) {
+      _locale = _localeService.createLocale(savedLang);
     } else {
-      final systemLocale = WidgetsBinding.instance.window.locale;
-      if (systemLocale.languageCode == 'ar') {
-        _locale = const Locale('ar', 'EG');
-      } else {
-        _locale = const Locale('en', 'US');
-      }
-      // Save the selected locale
-      await getIt.get<SharedPref>().setString(
-        SharedPrefKeys.lang,
-        _locale.languageCode,
-      );
-      notifyListeners();
+      _locale = _localeService.getSystemLocale();
     }
-  }
 
-  Future<void> toggleLocale() async {
-    _locale = _locale.languageCode == 'en'
-        ? const Locale('ar', 'EG')
-        : const Locale('en', 'US');
-
-    await getIt.get<SharedPref>().setString(
-      SharedPrefKeys.lang,
-      _locale.languageCode,
-    );
+    _initialized = true;
     notifyListeners();
   }
 
-  // ===== Login =====
-  // bool igetItogin = false;
-  // Future<void> updateLoginStatus() async {
-  //   final savedLogin = getIt<SharedPref>().getBool(SharedPrefKeys.igetItogin);
-  //   igetItogin = savedLogin ?? false;
-  //   notifyListeners();
-  // }
+  Future<void> toggleLocale() async {
+    final newLocale = _locale.languageCode == AppConstants.defaultLanguageCode
+        ? const Locale(
+            AppConstants.arabicLanguageCode,
+            AppConstants.arabicCountryCode,
+          )
+        : const Locale(
+            AppConstants.defaultLanguageCode,
+            AppConstants.defaultCountryCode,
+          );
+
+    await _localeService.saveLocale(newLocale);
+    _locale = newLocale;
+    notifyListeners();
+  }
 }
