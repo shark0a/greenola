@@ -6,7 +6,6 @@ import 'package:greenola/Features/auth/data/models/auth_request_body_model.dart'
 import 'package:greenola/Features/auth/data/models/auth_response_body_model.dart';
 import 'package:greenola/Features/auth/data/models/verify_otp_request_body_model.dart';
 import 'package:greenola/Features/auth/repo/auth_repo.dart';
-import 'package:greenola/Features/profileComplete/data/models/profile_complete_response_model.dart';
 import 'package:greenola/app/core/Routes/app_routes.dart';
 import 'package:greenola/app/core/Services/service_locator.dart';
 import 'package:greenola/app/core/utils/cache/secure_storage.dart';
@@ -20,6 +19,7 @@ import 'package:greenola/generated/l10n.dart';
 
 class AuthProvider extends ChangeNotifier {
   AuthProvider(this._authRepo);
+  // ================ Controllers ================
 
   final FocusNode phoneNumberFocusNode = FocusNode();
   final phoneNumberController = TextEditingController();
@@ -223,8 +223,9 @@ class AuthProvider extends ChangeNotifier {
         case 3:
           context.go(AppRoutes.kActivityScreen);
           break;
-        case 5:
+        case 4:
           context.go(AppRoutes.kAllergensScreen);
+          break;
         default:
           context.go(AppRoutes.kHomeScreen);
       }

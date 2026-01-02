@@ -47,6 +47,7 @@ class OnBoardingLastRow extends StatelessWidget {
             },
           ),
         ),
+        
       ],
     );
   }

@@ -7,4 +7,5 @@ class AppRoutes {
   static const kActivityScreen = '/ActivityScreen';
   static const kHomeScreen = '/HomeScreen';
   static const kAllergensScreen = '/AllergensScreen';
+  static const kCaloreisAndMacrosScreen = '/CaloreisAndMarcosScreen';
 }

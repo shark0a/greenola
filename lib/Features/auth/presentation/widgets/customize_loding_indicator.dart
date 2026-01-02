@@ -8,7 +8,8 @@ class CustomizeLodingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 16.h),
+      // padding: EdgeInsets.symmetric(vertical: 16.h),
+      height: 56,
       decoration: ShapeDecoration(
         color: AppStyles.Used_Buttons_Disabled,
         shape: RoundedRectangleBorder(

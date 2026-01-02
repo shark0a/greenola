@@ -1,3 +1,4 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:greenola/app/core/Provider/app_serttings_provider.dart';
@@ -18,8 +19,10 @@ class GreenolaAppBody extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: S.delegate.supportedLocales,
+      // useInheritedMediaQuery: true,
       locale: context.watch<AppSettingsProvider>().locale,
+      // builder: DevicePreview.appBuilder,
+      supportedLocales: S.delegate.supportedLocales,
       theme: ThemeData(scaffoldBackgroundColor: AppStyles.scaffoldBG),
       debugShowCheckedModeBanner: false,
       routerConfig: AppPages.route,

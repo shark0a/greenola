@@ -6,24 +6,26 @@ class CustomizeForgroundContainer extends StatelessWidget {
   const CustomizeForgroundContainer({
     super.key,
     this.icon,
-    required this.title,
+    this.title,
     this.onTap,
     this.horizontalpadding,
     this.verticalpadding,
+    this.child,
   });
   final IconData? icon;
-  final String title;
+  final String? title;
   final void Function()? onTap;
   final double? horizontalpadding;
   final double? verticalpadding;
+  final Widget? child;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: horizontalpadding ?? 6.w,
-          vertical: 8.h,
+          horizontal: horizontalpadding ?? 8.w,
+          vertical: verticalpadding ?? 8.h,
         ),
         decoration: ShapeDecoration(
           color: AppStyles.Used_Foreground,
@@ -31,20 +33,24 @@ class CustomizeForgroundContainer extends StatelessWidget {
             borderRadius: BorderRadius.circular(12.r),
           ),
         ),
-        child: Row(
-          mainAxisAlignment: .center,
+        child:
+            child ??
+            Row(
+              mainAxisAlignment: .center,
 
-          children: [
-            icon != null
-                ? Icon(icon, color: AppStyles.default_text)
-                : SizedBox.shrink(),
-            SizedBox(width: 8.w),
-            Text(
-              title,
-              style: AppStyles.medium12.copyWith(color: AppStyles.default_text),
+              children: [
+                icon != null
+                    ? Icon(icon, color: AppStyles.default_text)
+                    : SizedBox.shrink(),
+                SizedBox(width: 8.w),
+                Text(
+                  title ?? '',
+                  style: AppStyles.medium12.copyWith(
+                    color: AppStyles.default_text,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
       ),
     );
   }

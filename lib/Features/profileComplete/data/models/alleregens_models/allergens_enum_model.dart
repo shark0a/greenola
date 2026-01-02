@@ -1,0 +1,4 @@
+enum AllergensChoice {
+  no,
+  yes,
+}

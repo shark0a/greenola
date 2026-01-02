@@ -26,7 +26,7 @@ class OnBoardingScreen extends StatelessWidget {
                 child: ChangeLanguageOnBoardingRow(),
               ),
               Positioned(
-                bottom: 16.h,
+                bottom: 18.h,
                 left: 17.w,
                 right: 17.w,
                 child: OnBoardingLastRow(provider: provider),

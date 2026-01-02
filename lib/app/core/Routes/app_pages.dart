@@ -12,6 +12,7 @@ import 'package:greenola/Features/profileComplete/presentation/views/personalize
 import 'package:greenola/Features/onBoarding/presentation/manager/on_boarding_proivder.dart';
 import 'package:greenola/Features/onBoarding/presentation/views/on_boarding_screen.dart';
 import 'package:greenola/Features/profileComplete/presentation/views/tall_weight_screen.dart';
+import 'package:greenola/Features/profileComplete/presentation/views/user_calories_screen.dart';
 import 'package:greenola/app/core/Routes/app_routes.dart';
 import 'package:greenola/app/core/Services/service_locator.dart';
 import 'package:provider/provider.dart';
@@ -77,6 +78,13 @@ abstract class AppPages {
         builder: (context, state) => ChangeNotifierProvider.value(
           value: getIt<ProfileCompleteProvider>(),
           child: AllergensScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.kCaloreisAndMacrosScreen,
+        builder: (context, state) => ChangeNotifierProvider.value(
+          value: getIt<ProfileCompleteProvider>(),
+          child: UserCaloriesScreen(),
         ),
       ),
     ],

@@ -18,17 +18,16 @@ class AuthScreen extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       body: CustomizeBackGroundContainer(
         backgroundImageUrl: 'assets/auth_assets/auth_BG.png',
+
         child: SafeArea(
           child: Consumer<AuthProvider>(
             builder: (context, provider, _) {
               return Stack(
-                textDirection: .ltr,
-                fit: StackFit.expand,
                 children: [
                   Positioned(
                     left: 16.w,
                     right: 16.w,
-                    bottom: 24.h,
+                    bottom: 16.h,
                     child: AuthCustomizeFormFiled(
                       onTextFieldTap: () {
                         if (!provider.isBottomSheetOpen) {

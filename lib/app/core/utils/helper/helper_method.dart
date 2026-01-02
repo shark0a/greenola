@@ -1,9 +1,8 @@
 import 'dart:developer';
 
-
 class HelperMethod {
   static String normalizePhone(String input) {
-    String phone = input.replaceAll(RegExp(r'\D'), ''); 
+    String phone = input.replaceAll(RegExp(r'\D'), '');
 
     if (phone.startsWith('05')) phone = phone.substring(1);
     if (phone.startsWith('5')) phone = '+966$phone';

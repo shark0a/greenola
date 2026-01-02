@@ -14,8 +14,8 @@ class AppConstants {
   static const String fontFamily = 'IBM Plex Sans Arabic';
 
   // Design
-  static const double designWidth = 390.0;
-  static const double designHeight = 844.0;
+  static const double designWidth = 393.0;
+  static const double designHeight = 852.0;
   //Secrets key
   static const String keyAccessToken = 'access_token';
   static const String keyRefreshToken = 'refresh_token';

@@ -22,7 +22,7 @@ class CustomizeUsedContainer extends StatelessWidget {
       decoration: ShapeDecoration(
         color: containerBg ?? AppStyles.Used_Foreground,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(16.r),
           side: BorderSide(
             color: containerBg != null
                 ? AppStyles.primaryColor
@@ -33,8 +33,8 @@ class CustomizeUsedContainer extends StatelessWidget {
       child: row ?? true
           ? Row(
               children: [
-                CustomizeSubContainer(imageUrl: imageUrl),
-                SizedBox(width: 12),
+                Image.asset(imageUrl),
+                SizedBox(width: 12.w),
                 Text(
                   title,
                   style: AppStyles.medium14.copyWith(
@@ -43,17 +43,20 @@ class CustomizeUsedContainer extends StatelessWidget {
                 ),
               ],
             )
-          : Column(
-              children: [
-                CustomizeSubContainer(imageUrl: imageUrl),
-                SizedBox(height: 12),
-                Text(
-                  title,
-                  style: AppStyles.medium14.copyWith(
-                    color: AppStyles.default_text,
+          : FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                children: [
+                  CustomizeSubContainer(imageUrl: imageUrl),
+                  SizedBox(height: 12.h),
+                  Text(
+                    title,
+                    style: AppStyles.medium14.copyWith(
+                      color: AppStyles.default_text,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
     );
   }

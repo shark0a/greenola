@@ -19,6 +19,7 @@ class GreenolaApp extends StatelessWidget {
         AppConstants.designWidth,
         AppConstants.designHeight,
       ),
+
       minTextAdapt: true,
       child: MultiProvider(
         providers: [

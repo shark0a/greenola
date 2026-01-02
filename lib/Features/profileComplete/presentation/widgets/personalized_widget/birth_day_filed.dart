@@ -1,5 +1,6 @@
 import 'package:bottom_picker/bottom_picker.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:greenola/Features/profileComplete/presentation/manager/profile_complete_provider.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/personalized_widget/customize_text_form_filed.dart';
 import 'package:greenola/app/core/utils/helper/app_styles.dart';
@@ -52,12 +53,16 @@ class BirthDayFiled extends StatelessWidget {
       height: MediaQuery.of(context).size.height / 2,
       displayCloseIcon: false,
       pickerThemeData: CupertinoTextThemeData(
-        pickerTextStyle: AppStyles.regular18,
+        dateTimePickerTextStyle: AppStyles.regular18.copyWith(fontSize: 20.sp),
+      ),
+      buttonStyle: BoxDecoration(
+        color: AppStyles.primaryColor,
+        borderRadius: BorderRadius.circular(16.r),
       ),
       dismissable: true,
-      buttonWidth: 150,
-      buttonPadding: 15,
-      buttonSingleColor: AppStyles.primaryColor,
+      buttonWidth: (MediaQuery.of(context).size.width - 32),
+
+      buttonPadding: 16,
       buttonContent: Center(
         child: Text(S.of(context).Confirm, style: AppStyles.medium16),
       ),

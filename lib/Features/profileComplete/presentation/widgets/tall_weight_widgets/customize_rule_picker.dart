@@ -33,10 +33,8 @@ class CustomizeRulePicker extends StatelessWidget {
       ),
       child: RulerPicker(
         controller: controller,
+
         onBuildRulerScaleText: (index, value) {
-          if (controller != null && value == controller!.value) {
-            return '';
-          }
           return value.toInt().toString();
         },
         ranges: ranges,
@@ -67,9 +65,26 @@ class CustomizeRulePicker extends StatelessWidget {
               decoration: BoxDecoration(color: AppStyles.primaryColor),
             ),
             SizedBox(height: 10.h),
-            Text(
-              "${controller?.value.toInt() ?? 0} $markerS",
-              style: AppStyles.regular14,
+
+            AnimatedBuilder(
+              animation: controller ?? AlwaysStoppedAnimation(0),
+              builder: (context, child) {
+                num displayVal = 0;
+                try {
+                  displayVal = controller?.value ?? 0;
+                } catch (e) {
+                  displayVal = 0;
+                }
+                final val = displayVal.toInt();
+                return Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+                  decoration: BoxDecoration(
+                    color: AppStyles.Used_Foreground,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text("$val $markerS", style: AppStyles.regular14),
+                );
+              },
             ),
           ],
         ),

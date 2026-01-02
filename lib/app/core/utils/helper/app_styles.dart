@@ -14,6 +14,10 @@ class AppStyles {
   static const Color Used_Foreground = Color(0xFfF7F7F7);
   static const Color PREFIX_CONTAINER_COLOR = Color(0x19EE7D46);
   static const Color PREFIX_CONTAINER_SOCEND_COLOR = Color(0x19009A44);
+  static const Color Used_Brand_colors_Protein = Color(0xFFEE7D46);
+  static const Color Used_Brand_colors_Carb = Color(0xFF17765D);
+  static const Color Used_Brand_colors_Fat = Color(0xFFEDB02C);
+  static const Color Used_Brand_colors_Caloraies = Color(0xff24B25D);
 
   static TextStyle get medium16 => TextStyle(
     color: Colors.white,
@@ -66,5 +70,11 @@ class AppStyles {
     fontSize: 14.sp,
     fontFamily: 'IBM Plex Sans Arabic',
     fontWeight: FontWeight.w500,
+  );
+  static TextStyle get regular12 => TextStyle(
+    color: const Color(0xFFABABAB) /* Used-Text-Secondary */,
+    fontSize: 12.sp,
+    fontFamily: 'IBM Plex Sans Arabic',
+    fontWeight: FontWeight.w400,
   );
 }
