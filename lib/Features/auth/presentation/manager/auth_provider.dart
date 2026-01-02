@@ -135,7 +135,7 @@ class AuthProvider extends ChangeNotifier {
           : showSuccessSnackBar(context, result.message);
 
       startTimer();
-      print("otp : ${_otpData?.otp}");
+      // print("otp : ${_otpData?.otp}");
       context.push(AppRoutes.kOtpScreen);
     } on ApiError catch (e) {
       if (!context.mounted) return;
