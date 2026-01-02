@@ -26,13 +26,9 @@ class LocaleService {
   }
 
   Locale getSystemLocale() {
-    try {
-      final systemLocale = PlatformDispatcher.instance.locale;
-      if (systemLocale.languageCode == AppConstants.arabicLanguageCode) {
-        return createLocale(AppConstants.arabicLanguageCode);
-      }
-    } catch (e) {
-      print(e.toString());
+    final systemLocale = PlatformDispatcher.instance.locale;
+    if (systemLocale.languageCode == AppConstants.arabicLanguageCode) {
+      return createLocale(AppConstants.arabicLanguageCode);
     }
 
     return createLocale(AppConstants.defaultLanguageCode);

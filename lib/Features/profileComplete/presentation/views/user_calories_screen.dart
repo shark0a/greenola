@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:greenola/Features/auth/presentation/widgets/customize_forground_container.dart';
 import 'package:greenola/Features/profileComplete/presentation/manager/profile_complete_provider.dart';
-import 'package:greenola/Features/profileComplete/presentation/views/activity_screen.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/identify_and_sub.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/user_calories_widgets/calorie_dashboard.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/user_calories_widgets/user_journy_list_view.dart';
@@ -89,6 +88,28 @@ class UserCaloriesScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 35.h),
                   ],
+                ),
+              ),
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Consumer<ProfileCompleteProvider>(
+                  builder: (context, provider, child) => Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      SizedBox(
+                        width: 393.w,
+                        child: CustomizePrimaryButton(
+                          verticalPadding: 16.h,
+                          title: S.of(context).Continue,
+                          isactive: true,
+                          onPressed: () {
+                            context.go(AppRoutes.kHomeScreen);
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+                    ],
+                  ),
                 ),
               ),
             ],

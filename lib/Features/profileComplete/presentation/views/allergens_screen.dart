@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:greenola/Features/profileComplete/presentation/manager/profile_complete_provider.dart';
-import 'package:greenola/Features/profileComplete/presentation/views/activity_screen.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/allergens_widgets/allergens_and_warninng_contaioner.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/allergens_widgets/allergens_button.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/allergens_widgets/allergens_radio_button.dart';

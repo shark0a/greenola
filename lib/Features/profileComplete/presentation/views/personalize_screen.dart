@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:greenola/Features/auth/presentation/widgets/customize_loding_indicator.dart';
 import 'package:greenola/Features/profileComplete/presentation/manager/profile_complete_provider.dart';
-import 'package:greenola/Features/profileComplete/presentation/views/activity_screen.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/customize_progress_indicator.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/identify_and_sub.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/personalized_widget/personalize_form_filed.dart';
@@ -68,9 +67,9 @@ class PersonalizeScreen extends StatelessWidget {
                         width: 393.w,
                         child: CustomizePrimaryButton(
                           verticalPadding: 16.h,
-                          onPressed: () {
+                          onPressed: () async{
                             if (personalizeFormKey.currentState!.validate()) {
-                              personalizeProvider.createPersonalizeProfile(
+                          await    personalizeProvider.createPersonalizeProfile(
                                 context,
                               );
                             }

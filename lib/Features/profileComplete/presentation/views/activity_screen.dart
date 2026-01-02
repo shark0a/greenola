@@ -7,10 +7,8 @@ import 'package:greenola/Features/profileComplete/presentation/widgets/activity_
 import 'package:greenola/Features/profileComplete/presentation/widgets/activity_widgets/customize_ativity_goals_target_list_view.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/customize_progress_indicator.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/identify_and_sub.dart';
-import 'package:greenola/app/core/utils/helper/app_styles.dart';
 import 'package:greenola/app/widgets/customize_app_bar.dart';
 import 'package:greenola/app/widgets/primary_button.dart';
-import 'package:greenola/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
 class ActivityScreen extends StatelessWidget {
@@ -73,8 +71,8 @@ class ActivityScreen extends StatelessWidget {
                               verticalPadding: 16.h,
                               title: "Keep going! 🔥",
                               isactive: true,
-                              onPressed: () {
-                                provider.createActivityProfile(context);
+                              onPressed: () async {
+                                await provider.createActivityProfile(context);
                               },
                             ),
                     ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:greenola/Features/profileComplete/presentation/manager/profile_complete_provider.dart';
 import 'package:greenola/Features/profileComplete/presentation/widgets/allergens_widgets/customize_allergens_items_container.dart';

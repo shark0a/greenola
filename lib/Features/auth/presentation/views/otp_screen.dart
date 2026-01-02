@@ -8,7 +8,6 @@ import 'package:greenola/Features/auth/presentation/widgets/customize_loding_ind
 import 'package:greenola/Features/auth/presentation/widgets/customize_otp_fileds.dart';
 import 'package:greenola/Features/auth/presentation/widgets/resend_button.dart';
 import 'package:greenola/Features/auth/presentation/widgets/show_phone_number_otp.dart';
-import 'package:greenola/Features/profileComplete/presentation/views/activity_screen.dart';
 import 'package:greenola/app/widgets/customize_app_bar.dart';
 import 'package:greenola/app/widgets/primary_button.dart';
 import 'package:greenola/app/core/utils/helper/app_styles.dart';
