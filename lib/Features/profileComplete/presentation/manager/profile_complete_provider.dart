@@ -116,7 +116,7 @@ class ProfileCompleteProvider extends ChangeNotifier {
       _debounceTimer!.cancel();
     }
 
-    _debounceTimer = Timer(const Duration(milliseconds: 50), () {
+    _debounceTimer = Timer(const Duration(milliseconds: 9), () {
       onValueChanged(value);
     });
   }
@@ -134,7 +134,7 @@ class ProfileCompleteProvider extends ChangeNotifier {
     required RulerPickerController controller,
     required num value,
   }) {
-    Timer(const Duration(milliseconds: 10), () {
+    Timer(const Duration(milliseconds: 0), () {
       try {
         controller.value = value;
       } catch (e) {

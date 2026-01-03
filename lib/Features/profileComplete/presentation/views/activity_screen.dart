@@ -22,7 +22,7 @@ class ActivityScreen extends StatelessWidget {
         preferredSize: Size(393.w, 56.h),
         child: CustomizeAppBar(
           leadingOnTap: () {
-            context.pop();
+            context.canPop() ? context.pop() : null;
           },
           activeAction: false,
           activeLeading: true,
