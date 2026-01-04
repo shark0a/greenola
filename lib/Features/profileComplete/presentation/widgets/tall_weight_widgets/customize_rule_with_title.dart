@@ -13,9 +13,11 @@ class CustomizeRuleWithTitle extends StatelessWidget {
     this.controller,
     required this.onValueChanged,
     required this.provider,
+    required this.val,
   });
 
   final String title;
+  final String val;
   final String markerS;
   final RulerPickerController? controller;
   final void Function(num) onValueChanged;
@@ -32,12 +34,11 @@ class CustomizeRuleWithTitle extends StatelessWidget {
         ),
         SizedBox(height: 16.h),
         CustomizeRulePicker(
+          val: val,
           markerS: markerS,
           controller: controller,
           ranges: [_getRangeForMarker(markerS)],
-          onValueChanged: (value) {
-            provider.debouncedOnValueChanged(value, onValueChanged);
-          },
+          onValueChanged: onValueChanged,
         ),
       ],
     );
@@ -47,7 +48,9 @@ class CustomizeRuleWithTitle extends StatelessWidget {
 RulerRange _getRangeForMarker(String marker) {
   switch (marker) {
     case 'CM':
-      return RulerRange(begin: 50, end: 250, scale: 1);
+      return RulerRange(
+        
+        begin: 50, end: 250, scale: 1);
     case 'KG':
       return RulerRange(begin: 30, end: 350, scale: 1);
     default:

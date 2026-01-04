@@ -102,45 +102,35 @@ class ProfileCompleteProvider extends ChangeNotifier {
   bool get createTallWeightIsLoading => _createTallWeightIsLoading;
 
   ///============Tall&WeightScreen Controller  =============///
-  RulerPickerController heightController = RulerPickerController(value: 180);
-  RulerPickerController weightController = RulerPickerController(value: 60);
-  RulerPickerController targetWeightController = RulerPickerController(
-    value: 70,
-  );
 
-  ///============Controller add valuueu Controller  =============///
-  Timer? _debounceTimer;
+  int heightController = 180;
+  int weightController = 70;
+  int targetWeightController = 70;
 
-  void debouncedOnValueChanged(num value, void Function(num) onValueChanged) {
-    if (_debounceTimer?.isActive ?? false) {
-      _debounceTimer!.cancel();
-    }
-
-    _debounceTimer = Timer(const Duration(milliseconds: 9), () {
-      onValueChanged(value);
-    });
-  }
-
-  num _safeGetControllerValue(RulerPickerController controller) {
+  void setHeightController({required num value}) {
     try {
-      return controller.value;
+      heightController = value.toInt();
     } catch (e) {
-      log('Error reading controller value: $e');
-      return 0;
+      log('Error setting controller value: $e');
     }
+    notifyListeners();
   }
 
-  void changeControllerValue({
-    required RulerPickerController controller,
-    required num value,
-  }) {
-    Timer(const Duration(milliseconds: 0), () {
-      try {
-        controller.value = value;
-      } catch (e) {
-        log('Error setting controller value: $e');
-      }
-    });
+  void setWeightController({required num value}) {
+    try {
+      weightController = value.toInt();
+    } catch (e) {
+      log('Error setting controller value: $e');
+    }
+    notifyListeners();
+  }
+
+  void setTargtController({required num value}) {
+    try {
+      targetWeightController = value.toInt();
+    } catch (e) {
+      log('Error setting controller value: $e');
+    }
     notifyListeners();
   }
 
@@ -156,15 +146,9 @@ class ProfileCompleteProvider extends ChangeNotifier {
             AppConstants.phoneNumber,
           ) ??
           '';
-      final height = _safeGetControllerValue(
-        heightController,
-      ).toInt().toString();
-      final weight = _safeGetControllerValue(
-        weightController,
-      ).toInt().toString();
-      final targetWeight = _safeGetControllerValue(
-        targetWeightController,
-      ).toInt().toString();
+      final height = heightController.toString();
+      final weight = weightController.toString();
+      final targetWeight = targetWeightController.toString();
       var result = await _profileCompleteRepo.createProfile(
         TallWeightRequestBody(
           phone: phone,
@@ -411,7 +395,7 @@ class ProfileCompleteProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    _debounceTimer?.cancel();
+    // _debounceTimer?.cancel();
     super.dispose();
   }
 }

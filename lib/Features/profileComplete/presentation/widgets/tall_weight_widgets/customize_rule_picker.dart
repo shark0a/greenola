@@ -10,11 +10,13 @@ class CustomizeRulePicker extends StatelessWidget {
     this.controller,
     required this.ranges,
     required this.onValueChanged,
+    required this.val,
   });
   final String markerS;
   final RulerPickerController? controller;
   final List<RulerRange> ranges;
   final void Function(num) onValueChanged;
+  final String val;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,6 @@ class CustomizeRulePicker extends StatelessWidget {
       ),
       child: RulerPicker(
         controller: controller,
-
         onBuildRulerScaleText: (index, value) {
           return value.toInt().toString();
         },
@@ -66,25 +67,13 @@ class CustomizeRulePicker extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
 
-            AnimatedBuilder(
-              animation: controller ?? AlwaysStoppedAnimation(0),
-              builder: (context, child) {
-                num displayVal = 0;
-                try {
-                  displayVal = controller?.value ?? 0;
-                } catch (e) {
-                  displayVal = 0;
-                }
-                final val = displayVal.toInt();
-                return Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                  decoration: BoxDecoration(
-                    color: AppStyles.Used_Foreground,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text("$val $markerS", style: AppStyles.regular14),
-                );
-              },
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+              decoration: BoxDecoration(
+                color: AppStyles.Used_Foreground,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text("$val $markerS", style: AppStyles.regular14),
             ),
           ],
         ),

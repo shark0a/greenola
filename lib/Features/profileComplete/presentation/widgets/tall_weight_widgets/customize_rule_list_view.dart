@@ -6,9 +6,7 @@ import 'package:greenola/Features/profileComplete/presentation/widgets/tall_weig
 import 'package:provider/provider.dart';
 
 class CustomizeRuleListView extends StatelessWidget {
-  const CustomizeRuleListView({
-    super.key,
-  });
+  const CustomizeRuleListView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,44 +15,39 @@ class CustomizeRuleListView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomizeRuleWithTitle(
+            val: counsumerProv.heightController.toString(),
             provider: counsumerProv,
             onValueChanged: (value) {
               log(value.toString());
-              counsumerProv.changeControllerValue(
-                controller: counsumerProv.heightController,
-                value: value,
-              );
+              counsumerProv.setHeightController(value: value);
             },
-            controller: counsumerProv.heightController,
+            // controller: counsumerProv.heightController,
             markerS: "CM",
             title: "How tall are you?",
           ),
           SizedBox(height: 32.h),
           CustomizeRuleWithTitle(
+            val: counsumerProv.weightController.toString(),
+
             provider: counsumerProv,
             onValueChanged: (value) {
               log(value.toString());
-              counsumerProv.changeControllerValue(
-                controller: counsumerProv.weightController,
-                value: value,
-              );
+              counsumerProv.setWeightController(value: value);
             },
-            controller: counsumerProv.weightController,
+            // controller: counsumerProv.,
             markerS: "KG",
             title: "How much do you weigh?",
           ),
           SizedBox(height: 32.h),
           CustomizeRuleWithTitle(
+            val: counsumerProv.targetWeightController.toString(),
+
             provider: counsumerProv,
             onValueChanged: (value) {
               log(value.toString());
-              counsumerProv.changeControllerValue(
-                controller:
-                    counsumerProv.targetWeightController,
-                value: value,
-              );
+              counsumerProv.setTargtController(value: value);
             },
-            controller: counsumerProv.targetWeightController,
+            // controller: counsumerProv.targetWeightController,
             markerS: "KG",
             title: "What’s your target weight?",
           ),
